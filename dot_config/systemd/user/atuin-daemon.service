@@ -1,0 +1,9 @@
+[Unit]
+Description=Background Daemon Unit for Atuin-Daemon
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/atuin daemon
+
+[Install]
+WantedBy=default.target
