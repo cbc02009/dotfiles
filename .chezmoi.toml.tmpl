@@ -6,6 +6,7 @@
 {{- $kubernetes := false -}}{{/* true if this machine is used for Kubernetes work */}}
 {{- $minimal := false -}}{{/* true if minimal installation required for containers etc */}}
 {{- $agekey := false -}}{{/* true if age key required */}}
+{{- $coder := false -}}{{/* true if this is a Coder workspace */}}
 
 {{- $hostname := .chezmoi.hostname -}}
 {{- if eq $hostname "Yuzu" -}}
@@ -33,6 +34,11 @@
 {{- else if $interactive -}}
 {{-   $minimal = promptBool "minimal" -}}
 {{- end -}}
+{{- if hasKey . "coder" -}}
+{{-   $coder = .coder -}}
+{{- else if $interactive -}}
+{{-   $coder = promptBool "coder" -}}
+{{- end -}}
 
 {{- if $interactive -}}
 {{-   writeToStdout "💡 Tip: you can re-enter your data with `chezmoi init --data=false`.\n" -}}
@@ -42,12 +48,10 @@
   headless = {{ $headless }}
   kubernetes = {{ $kubernetes }}
   minimal = {{ $minimal }}
+  coder = {{ $coder }}
 
 [git]
   autoAdd = true
   autoCommit = true
   autoPush = true
-[doppler]
-    project = "chezmoi"
-    config = "prd"
     
