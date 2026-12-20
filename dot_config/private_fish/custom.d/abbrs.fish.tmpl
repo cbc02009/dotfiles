@@ -84,6 +84,23 @@ if type -q incus
   abbr i 'incus'
 end
 
+# opentofu
+if type -q tofu
+  abbr tfi 'tofu init'
+  abbr tfp 'tofu plan'
+  abbr tfa 'tofu apply'
+end
+
+# talos-pilot
+if type -q talos-pilot
+  abbr tp 'talos-pilot'
+end
+
+# fix wsl using ssh.exe
+if not type -q ssh.exe
+  abbr ssh.exe 'ssh'
+end
+
 # eza
 if type -q eza
   abbr lsa 'ls -lah'

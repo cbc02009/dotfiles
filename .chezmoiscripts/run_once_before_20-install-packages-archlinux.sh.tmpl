@@ -6,13 +6,56 @@ set -eufo pipefail
 echo -e "\033[0;32m>>>>> Begin Setting Up Arch Linux Packages <<<<<\033[0m"
 
 packages=(
+  age
+  atuin
+  base-devel
+  bat
+  chezmoi
+  cloudflared
   curl
+  direnv
+  eza
+  ex-vi-compat
+  fish
+  fluxcd
+  fzf
   git
-  thefuck
+  go-yq
+  gum
+  helm
+  helmfile
+  jq
+  just
+  k9s
+  krew
+  kubectl
+  kustomize
+  less
+  logrotate
+  man-db
+  man-pages
+  minio-client
+  nano
+  nfs-utils
+  openssh
+  opentofu
+  pre-commit
+  python-pipx
+  ripgrep
+  rsync
+  sops
+  starship
+  sudo
+  talosctl
   unzip
+  which
 )
 
 aur_packages=(
+  1password-cli
+  kubecolor
+  minijinja-cli-bin
+  topf
 )
 
 echo "updating packages"

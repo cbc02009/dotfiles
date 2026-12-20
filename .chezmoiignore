@@ -7,4 +7,6 @@
 .gitkeep
 LICENSE
 README.md
-settings.json  
+settings.json
+install.sh
+setup-wsl.sh

@@ -1,6 +1,6 @@
 function ls --wraps=lsd --description 'lsd shorthand'
     if type -q lsd
-        {{ lookPath "lsd" }} $argv
+        lsd $argv
     else
         {{ lookPath "ls" }} $argv
     end
