@@ -176,7 +176,15 @@ enter_accept = true
 [sync]
 records = true
 
+{{- $rootFs := output "stat" "-f" "-c" "%T" "/" | trim }}
+{{- if eq $rootFs "zfs" }}
 [daemon]
 enabled = true
 socket_path = "/run/user/1000/atuin.sock"
 sync_frequency = 30
+{{- else }}
+[daemon]
+enabled = false
+socket_path = "/run/user/1000/atuin.sock"
+sync_frequency = 30
+{{- end }}

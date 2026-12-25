@@ -126,6 +126,6 @@ if ! command -v flate >/dev/null; then
 fi
 
 # --- 8. atuin background daemon (history sync to atuin.ctec.run) -----------
-run "systemctl --user enable --now atuin-daemon.service 2>/dev/null || echo 'note: could not enable atuin-daemon (systemd user session?)' >&2"
+run "if [ \"$(stat -f -c %T /)\" = \"zfs\" ]; then systemctl --user enable --now atuin-daemon.service 2>/dev/null || echo 'note: could not enable atuin-daemon (systemd user session?)' >&2; fi"
 
 info "done — open a new shell to pick up fish/starship/atuin"
